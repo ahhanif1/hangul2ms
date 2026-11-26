@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangul (HWP) Editor for Word</title>
+
+  <!-- Office.js API -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+
+  <!-- Fluent UI CSS -->
+  <link rel="stylesheet" href="https://static2.sharepointonline.com/files/fabric/office-ui-fabric-core/11.0.0/css/fabric.min.css"/>
+  <link rel="stylesheet" href="taskpane.css"/>
+</head>
+<body class="ms-Fabric">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-badge">
+      <img src="assets/icon-32.png" alt="Hangul Logo" class="brand-icon"/>
+      <div class="brand-text">
+        <h1 class="brand-title">한글(HWP) 편집기</h1>
+        <p class="brand-subtitle">MS Word 공식 확장 프로그램</p>
+      </div>
+    </div>
+    <div class="compatibility-tag">
+      <i class="ms-Icon ms-Icon--CheckMark"></i> 한컴 100% 호환
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="tab-import">
+      <i class="ms-Icon ms-Icon--OpenFile"></i> HWP 가져오기
+    </button>
+    <button class="nav-tab" data-tab="tab-save">
+      <i class="ms-Icon ms-Icon--Save"></i> HWP로 저장
+    </button>
+    <button class="nav-tab" data-tab="tab-batch">
+      <i class="ms-Icon ms-Icon--FolderList"></i> 일괄 변환
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="content-container">
+
+    <!-- Tab 1: Import HWP -->
+    <section id="tab-import" class="tab-panel active">
+      <div class="card">
+        <h2 class="card-title">HWP 문서 가져오기 &amp; 편집</h2>
+        <p class="card-desc">한글(.hwp 5.x) 문서를 Word로 손상 없이 가져와 편집합니다.</p>
+
+        <!-- Drag & Drop Zone -->
+        <div id="drop-zone" class="drop-zone">
+          <i class="ms-Icon ms-Icon--CloudUpload upload-icon"></i>
+          <p class="drop-text">HWP 파일을 이곳에 끌어다 놓으세요</p>
+          <span class="drop-or">또는</span>
+          <label class="btn-browse">
+            파일 찾기
+            <input type="file" id="file-input" accept=".hwp,.hwp.hwp" style="display: none;"/>
+          </label>
+          <p id="selected-file-info" class="selected-file-info"></p>
+        </div>
+
+        <!-- Import Options -->
+        <div class="form-group">
+          <label class="form-label">문서 삽입 방식:</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="import-mode" value="replace" checked/>
+              <span>전체 문서 대체 (권장)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="import-mode" value="end"/>
+              <span>현재 문서 끝에 추가</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-do-import" class="btn btn-primary" disabled>
+          <i class="ms-Icon ms-Icon--DocumentManagement"></i> Word로 가져오기 및 편집
+        </button>
+      </div>
+
+      <!-- Feature Badges -->
+      <div class="feature-pills">
+        <span class="pill"><i class="ms-Icon ms-Icon--Table"></i> 복합 표/셀 병합 완벽 보존</span>
+        <span class="pill"><i class="ms-Icon ms-Icon--Font"></i> 맑은 고딕·바탕 한국어 폰트</span>
+        <span class="pill"><i class="ms-Icon ms-Icon--Photo2"></i> 고화질 임베디드 이미지</span>
+      </div>
+    </section>
+
+    <!-- Tab 2: Save as HWP -->
+    <section id="tab-save" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Word 문서를 HWP 파일로 저장</h2>
+        <p class="card-desc">현재 Word에서 편집한 내용을 한컴오피스 공식 규격의 HWP 파일로 저장합니다.</p>
+
+        <div class="form-group">
+          <label for="save-filename" class="form-label">저장할 파일 이름:</label>
+          <div class="input-with-ext">
+            <input type="text" id="save-filename" class="text-input" placeholder="문서_이름" value="한글_편집문서"/>
+            <span class="ext-tag">.hwp</span>
+          </div>
+        </div>
+
+        <div class="info-callout">
+          <i class="ms-Icon ms-Icon--InfoSolid callout-icon"></i>
+          <div class="callout-text">
+            <strong>한컴오피스 100% 무오류 보장</strong>
+            <p>공식 한컴 바이너리 컴파일러를 통해 저장되므로, 다른 사람이 한컴소프트웨어(아래아한글)에서 열 때 파일 손상 경고나 표 깨짐 없이 완벽하게 열립니다.</p>
+          </div>
+        </div>
+
+        <button id="btn-do-save" class="btn btn-success">
+          <i class="ms-Icon ms-Icon--Save"></i> HWP 파일로 저장 및 다운로드
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Batch Convert -->
+    <section id="tab-batch" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">폴더 / 다중 HWP 일괄 변환</h2>
+        <p class="card-desc">여러 개의 HWP 파일을 한 번에 Word DOCX로 변환합니다.</p>
+
+        <div class="drop-zone" id="batch-drop-zone">
+          <i class="ms-Icon ms-Icon--FabricFolderConfirm upload-icon"></i>
+          <p class="drop-text">여러 HWP 파일을 동시에 선택하세요</p>
+          <label class="btn-browse">
+            다중 파일 선택
+            <input type="file" id="batch-file-input" accept=".hwp,.hwp.hwp" multiple style="display: none;"/>
+          </label>
+          <div id="batch-file-list" class="batch-list"></div>
+        </div>
+
+        <button id="btn-do-batch" class="btn btn-secondary" disabled>
+          <i class="ms-Icon ms-Icon--BulkUpload"></i> 선택한 파일 일괄 변환
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Progress / Notification Toast -->
+  <div id="toast" class="toast">
+    <div class="toast-content">
+      <i id="toast-icon" class="ms-Icon ms-Icon--Completed"></i>
+      <span id="toast-msg">처리 완료</span>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display: none;">
+    <div class="spinner"></div>
+    <p id="loading-text" class="loading-text">처리 중입니다...</p>
+  </div>
+
+  <footer class="app-footer">
+    <span>Hangul (HWP) Editor for MS Word • v1.0.0</span>
+  </footer>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>

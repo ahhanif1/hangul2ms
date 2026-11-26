@@ -1,0 +1,27 @@
+# Python virtual environment & cache
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SSL private keys and certificates
+certs/*.pem
+certs/*.key
+certs/*.crt
+word_addin_publishable/certs/*.pem
+word_addin_publishable/certs/*.key
+word_addin_publishable/certs/*.crt
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp files
+*.tmp
+*.log
+dotm_unpack_*
+dotm_pack_*

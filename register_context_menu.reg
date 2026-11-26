@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Register right-click context menu for .hwp files
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.hwp\shell\OpenInWord]
+@="Edit in Microsoft Word (한글 HWP 편집)"
+"Icon"="\"C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE\",0"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.hwp\shell\OpenInWord\command]
+@="\"D:\\hangul2ms\\hangul2ms.bat\" \"%1\""
+
+; Also register under HWP file class if it exists
+[HKEY_CURRENT_USER\Software\Classes\Hwp.Document.96\shell\OpenInWord]
+@="Edit in Microsoft Word (한글 HWP 편집)"
+"Icon"="\"C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE\",0"
+
+[HKEY_CURRENT_USER\Software\Classes\Hwp.Document.96\shell\OpenInWord\command]
+@="\"D:\\hangul2ms\\hangul2ms.bat\" \"%1\""
